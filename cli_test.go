@@ -11,6 +11,10 @@ func Test_parseArguments(t *testing.T) {
 	}{
 		{"start", []string{"start"}, start, false},
 		{"stop", []string{"stop"}, stop, false},
+		{"help", []string{"help"}, "help", false},
+		{"short help", []string{"-h"}, "help", false},
+		{"long help", []string{"--help"}, "help", false},
+		{"default", nil, status, false},
 		{"unknown", []string{"unknown"}, status, true},
 		{"empty", []string{""}, status, false},
 	}

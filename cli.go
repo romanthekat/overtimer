@@ -14,7 +14,18 @@ const (
 	routine commandLineArg = "routine"
 	lunch   commandLineArg = "lunch"
 	status  commandLineArg = "status"
+	help    commandLineArg = "help"
 )
+
+const usage = `Usage: overtimer [command]
+
+  status   Show overtime or debt (default)
+  routine  Record the start or end of the workday
+  lunch    Start or finish a lunch break
+  start    Start tracking overtime
+  spend    Start spending overtime
+  stop     Stop the current activity
+  help     Show this help (-h, --help)`
 
 func readCommand() (commandLineArg, error) {
 	return parseArguments(os.Args[1:])
@@ -31,6 +42,8 @@ func parseArguments(args []string) (commandLineArg, error) {
 	switch command {
 	case start, stop, spend, routine, lunch, status:
 		return command, nil
+	case help, "-h", "--help":
+		return help, nil
 	case "":
 		return status, nil
 	default:

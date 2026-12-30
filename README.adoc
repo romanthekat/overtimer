@@ -5,6 +5,7 @@ Keeps data in local `overtimer.json` file, including start/end working hour (9 a
 
 == commands
 
+* `overtimer help` (or `-h`, `--help`): list commands without opening `overtimer.json`
 * `overtimer routine`: main command, use when you start or finish your workday
 - adds overtime or spending depending on current time against start/end work hour
 * `overtimer lunch`: start lunch.

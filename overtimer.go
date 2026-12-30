@@ -43,6 +43,11 @@ func main() {
 		log.Fatal(err)
 	}
 
+	if command == help {
+		fmt.Println(usage)
+		return
+	}
+
 	app, err := getApp()
 	if err != nil {
 		log.Fatal(err)
